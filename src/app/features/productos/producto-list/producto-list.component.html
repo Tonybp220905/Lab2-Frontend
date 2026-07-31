@@ -1,0 +1,41 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Productos</h2>
+    <a *ngIf="authService.isSuperAdmin()" routerLink="/productos/nuevo" class="btn-primary">
+      + Nuevo Producto
+    </a>
+  </div>
+
+  <p *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <table *ngIf="!loading && productos.length > 0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Categoría</th>
+      <th *ngIf="authService.isSuperAdmin()">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let producto of productos">
+      <td>{{ producto.id }}</td>
+      <td>{{ producto.nombre }}</td>
+      <td>{{ producto.descripcion }}</td>
+      <td>{{ producto.precio | currency }}</td>
+      <td>{{ producto.cantidadStock }}</td>
+      <td>{{ producto.categoria?.nombre }}</td>
+      <td *ngIf="authService.isSuperAdmin()">
+        <a [routerLink]="['/productos', producto.id, 'editar']">Editar</a>
+        <button (click)="eliminar(producto)">Eliminar</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && productos.length === 0">No hay productos registrados.</p>
+</div>

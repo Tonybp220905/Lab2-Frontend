@@ -1,0 +1,15 @@
+<nav class="navbar" *ngIf="authService.isAuthenticated()">
+  <div class="navbar-brand">Lab 2</div>
+
+  <div class="navbar-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/productos" routerLinkActive="active">Productos</a>
+    <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+    <a *ngIf="authService.isSuperAdmin()" routerLink="/usuarios" routerLinkActive="active">Usuarios</a>
+  </div>
+
+  <div class="navbar-user">
+    <span>{{ authService.currentUser()?.username }}</span>
+    <button (click)="onLogout()">Cerrar sesión</button>
+  </div>
+</nav>

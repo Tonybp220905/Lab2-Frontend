@@ -1,0 +1,60 @@
+<div class="page-container">
+  <h2>
+    {{ isEditMode ? 'Editar' : 'Nuevo' }} {{ entityType === 'producto' ? 'Producto' : 'Categoría' }}
+  </h2>
+
+  <p *ngIf="loading">Cargando...</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!loading || isEditMode">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre" />
+      <small *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+        El nombre es obligatorio
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" formControlName="descripcion"></textarea>
+    </div>
+
+    <ng-container *ngIf="entityType === 'producto'">
+      <div class="form-group">
+        <label for="precio">Precio</label>
+        <input id="precio" type="number" step="0.01" formControlName="precio" />
+        <small *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched">
+          El precio es obligatorio y no puede ser negativo
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="cantidadStock">Cantidad en stock</label>
+        <input id="cantidadStock" type="number" formControlName="cantidadStock" />
+        <small *ngIf="form.get('cantidadStock')?.invalid && form.get('cantidadStock')?.touched">
+          El stock es obligatorio y no puede ser negativo
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="categoriaId">Categoría</label>
+        <select id="categoriaId" formControlName="categoriaId">
+          <option [ngValue]="null" disabled>Selecciona una categoría</option>
+          <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
+            {{ categoria.nombre }}
+          </option>
+        </select>
+        <small *ngIf="form.get('categoriaId')?.invalid && form.get('categoriaId')?.touched">
+          Debes seleccionar una categoría
+        </small>
+      </div>
+    </ng-container>
+
+    <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="loading">Guardar</button>
+      <button type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</div>

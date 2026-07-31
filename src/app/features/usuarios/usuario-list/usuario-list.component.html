@@ -1,0 +1,25 @@
+<div class="page-container">
+  <h2>Usuarios registrados</h2>
+
+  <p *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <table *ngIf="!loading && usuarios.length > 0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Roles</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let usuario of usuarios">
+      <td>{{ usuario.id }}</td>
+      <td>{{ usuario.username }}</td>
+      <td>{{ usuario.roles.join(', ') }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && usuarios.length === 0">No hay usuarios registrados.</p>
+</div>

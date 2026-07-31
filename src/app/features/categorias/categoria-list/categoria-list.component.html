@@ -1,0 +1,35 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Categorías</h2>
+    <a *ngIf="authService.isSuperAdmin()" routerLink="/categorias/nueva" class="btn-primary">
+      + Nueva Categoría
+    </a>
+  </div>
+
+  <p *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <table *ngIf="!loading && categorias.length > 0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th *ngIf="authService.isSuperAdmin()">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let categoria of categorias">
+      <td>{{ categoria.id }}</td>
+      <td>{{ categoria.nombre }}</td>
+      <td>{{ categoria.descripcion }}</td>
+      <td *ngIf="authService.isSuperAdmin()">
+        <a [routerLink]="['/categorias', categoria.id, 'editar']">Editar</a>
+        <button (click)="eliminar(categoria)">Eliminar</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && categorias.length === 0">No hay categorías registradas.</p>
+</div>
